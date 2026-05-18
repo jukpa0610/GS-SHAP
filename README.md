@@ -1,4 +1,4 @@
-# GS-SHAP CIKM Code
+# GS-SHAP Code
 
 Clean code package for the GS-SHAP submission. The implementation follows the paper's player definition: HSIC feature groups are segmented independently by MMD, producing players of the form `G_k x S_j^(k)`.
 
