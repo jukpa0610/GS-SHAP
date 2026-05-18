@@ -1,15 +1,14 @@
 # GS-SHAP Code
 
-Clean code package for the GS-SHAP submission. The implementation follows the paper's player definition: HSIC feature groups are segmented independently by MMD, producing players of the form `G_k x S_j^(k)`.
+Clean code package for GS-SHAP. The implementation follows the paper's player definition: HSIC feature groups are segmented independently by MMD, producing players of the form `G_k x S_j^(k)`.
 
 ```text
 gsshap/          Core implementation: HSIC grouping, group-wise MMD segmentation, GS-SHAP attribution, deletion utilities, models, datasets.
-scripts/         Main executable experiments only.
-preprocessing/   Single dataset preparation CLI for HAR, ETTm1, PTB-XL, and S&P500.
+scripts/         Main executable experiments.
+preprocessing/   Dataset preparation CLI for HAR, ETTm1, PTB-XL, and S&P500.
 ```
 
-
-## Paper-Aligned Defaults
+## Implementation Defaults
 
 - HSIC grouping uses up to 3,000 pooled training observations, selects the number of groups by the eigengap criterion from the HSIC affinity matrix, and applies one spectral-clustering pass. No dataset-level fixed group count is imposed.
 - MMD segmentation is run separately for each feature group with a permutation-calibrated split threshold.
@@ -46,7 +45,6 @@ Fast development run:
 python scripts/synthetic_recovery_experiment.py --settings A --num-train 200 --num-val 50 --num-test 50 --eval-samples 5 --num-seeds 1 --epochs 1 --budget-calls 100
 ```
 
-
 ## Preprocessing
 
 ```bash
@@ -56,9 +54,8 @@ python preprocessing/prepare_dataset.py ptbxl
 python preprocessing/prepare_dataset.py sp500
 ```
 
+Datasets and trained checkpoints are expected under `data/` and `models/` in the package root. They are not included in this repository.
 
-Datasets and trained checkpoints are expected under `data/` and `models/` in the package root. They are not included in this code-only archive.
+## Reproducibility
 
-## Reproducibility Scope
-
-This archive contains the proposed GS-SHAP implementation and executable scripts for GS-SHAP deletion and synthetic recovery experiments. Baseline explainer implementations are intentionally not included in this code-only release. Appendix table aggregation and plotting utilities are intentionally kept separate from the core package.
+This repository provides the core implementation of GS-SHAP, including HSIC-based feature grouping, group-wise MMD-based temporal segmentation, group-segment player construction, Shapley attribution, deletion-based faithfulness evaluation, and synthetic ground-truth recovery evaluation.
